@@ -5,7 +5,9 @@ const high = document.querySelector('.high');
 const low = document.querySelector('.low');
 const icon = document.querySelector('.icon');
 const condition = document.querySelector('.condition');
-const form = document.querySelector('.locationInput');
+const form = document.getElementById('locationInput');
+const locationButton = document.getElementById('use-location');
+const status = document.getElementById('weather-status');
 const search = document.querySelector('.search');
 const submit = document.querySelector('.submit');
 const cities = document.querySelectorAll('.city');
@@ -20,23 +22,18 @@ const sunset = document.querySelector('.sunset');
 const timezone = document.querySelector('.timezone');
 const apiKey = "694775f6f729d68419dd9d5b58609b5f"
 
-let cityInput = "San Jose";
-
-
 cities.forEach((city) => {
 	city.addEventListener('click', (e) => {
-		cityInput = e.target.innerHTML;
-		geoEncoding(cityInput);
+		geoEncoding(e.currentTarget.textContent.trim());
 	});
 })
 
-locationInput.addEventListener('submit', (e) => {
-	if(search.value.length == 0){
+form.addEventListener('submit', (e) => {
+	const city = search.value.trim();
+	if (!city){
 		alert('City name could not be empty.');
 	} else {
-		console.log(search)
-		cityInput = search.value;
-		geoEncoding(cityInput);
+		geoEncoding(city);
 		search.value = "";
 	}
 	e.preventDefault();
@@ -48,10 +45,12 @@ function convertime(unix){
 }
 
 function fetchWeatherData(lat, lon){
-	fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}`)
-		.then((response) => response.json())
+	return fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}`)
+		.then((response) => {
+			if (!response.ok) throw new Error('Forecast unavailable');
+			return response.json();
+		})
 		.then((d) => {
-			console.log(d);
 			tempreture = Math.round((d['main']['temp'] - 273.15 + Number.EPSILON) * 100) / 100
 			feelTempreture = Math.round((d["main"]["feels_like"] - 273.15 + Number.EPSILON) * 100) / 100
 			lowTempreture = Math.round((d['main']['temp_min'] - 273.15 + Number.EPSILON) * 100) / 100
@@ -62,6 +61,9 @@ function fetchWeatherData(lat, lon){
 			low.innerHTML = "Low:&nbsp;" + Math.round((d['main']['temp_min'] - 273.15 + Number.EPSILON) * 100) / 100 + "&#8451;";
 			name.innerHTML = d['name'];
 			icon.src = `https://openweathermap.org/img/wn/${d['weather'][0]['icon']}@2x.png`;
+			icon.hidden = false;
+			document.querySelector('.details').hidden = false;
+			status.textContent = '';
 			condition.innerHTML = d['weather'][0]['description'][0].toUpperCase() + d['weather'][0]['description'].substring(1);
 			cloud.innerHTML = d["clouds"]["all"] + "%";
 			humidity.innerHTML = d["main"]["humidity"] + "%";
@@ -137,29 +139,37 @@ function fetchWeatherData(lat, lon){
 }
 
 function geoEncoding(cityInput){
-	console.log(cityInput)
-	fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${cityInput}&limit=0&appid=${apiKey}`)
-		.then((response) => response.json())
-  		.then((data) => {
-  			lat = data[0]['lat'];
-  			lon = data[0]['lon'];
-  			fetchWeatherData(lat, lon)
-  		});
+	status.textContent = 'Loading forecast…';
+	fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(cityInput)}&limit=1&appid=${apiKey}`)
+		.then((response) => {
+			if (!response.ok) throw new Error('City lookup unavailable');
+			return response.json();
+		})
+		.then((data) => {
+			if (!data.length) throw new Error('City not found');
+			return fetchWeatherData(data[0].lat, data[0].lon);
+		})
+		.catch(() => { status.textContent = 'Could not load the forecast for this city.'; });
 }
 
 function getUserLocation() {
-	const successCallback = (position) => {
-		console.log(position);
-		fetchWeatherData(position["coords"]["latitude"], position["coords"]["longitude"]);
-	};
-
-	navigator.geolocation.getCurrentPosition(successCallback);
+	if (!navigator.geolocation) {
+		status.textContent = 'Location is unavailable. You can search by city.';
+		return;
+	}
+	status.textContent = 'Waiting for location permission…';
+	navigator.geolocation.getCurrentPosition(({ coords }) => {
+		status.textContent = 'Loading forecast…';
+		fetchWeatherData(coords.latitude, coords.longitude).catch(() => {
+			status.textContent = 'Could not load the forecast for this location.';
+		});
+	}, () => { status.textContent = 'Location was not shared. You can search by city.'; }, { timeout: 15000 });
 }
 
-geoEncoding(cityInput)
-getUserLocation()
+locationButton.addEventListener('click', getUserLocation);
 
 temp.onclick = function(){
+	if (typeof tempreture === 'undefined') return;
 	if (unit % 2 === 0){
 		temp.innerHTML = Math.round((((tempreture + Number.EPSILON) * 9 / 5) + 32)* 100) / 100 + "&#8457;";
 		tempreture = Math.round((((tempreture + Number.EPSILON) * 9 / 5) + 32)* 100) / 100;

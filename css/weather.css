@@ -148,6 +148,18 @@ h1, h3 {
   border-bottom: 1px #D7DBDD solid;
 }
 
+#weather-data-use, #weather-status {
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+#use-location {
+  font: inherit;
+  padding: .5em .8em;
+  border-radius: .35em;
+  cursor: pointer;
+}
+
 .searchPanel ul li{
   color: #D7DBDD;
   margin: 1em 0;

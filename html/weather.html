@@ -16,32 +16,35 @@
     <script defer src="https://yutaozhou.com/js/site-analytics.js" data-project="javascript-apps"></script>
 	</head>
 	<body>
-		<div class="weatherApp">
+        <div class="weatherApp">
 			<div class="container">
 				<h3 id="title" style="font-size:30px;">Weather</h1>
 				<div>
-					<h1 class="temp"> 24&#8451;</h1>
+					<h1 class="temp">—</h1>
 					<div class="cityInfo">
-						<h1 class="cityName">New York</h1>
+						<h1 class="cityName">Choose a city</h1>
 						<small>
-							<span class="low">Low:&nbsp;10&#176;</span>
+							<span class="low">Low: —</span>
 							-
-							<span class="high">High:&nbsp;30&#176;</span>
+							<span class="high">High: —</span>
 						</small>
 					</div>
 					<div class="weather">
-						<img src="http://openweathermap.org/img/wn/01d@2x.png" class="icon">
-						<span class="condition">Sunny</span>
+						<img class="icon" alt="" hidden>
+						<span class="condition"></span>
 					</div>
 				</div>
 			</div>
 			<div class="searchPanel">
 				<form id="locationInput">
-					<input type="text" class="search" placeholder="Search Location..."/>
+					<input type="search" class="search" placeholder="Search Location..." aria-label="City" aria-describedby="weather-data-use"/>
 					<button type="submit" class="submit">
 						<i class="fa fa-search">&#128269; </i>
 					</button>
 				</form>
+				<p id="weather-data-use">Search sends the selected city to OpenWeather. Use my location asks for permission to send your coordinates for this forecast.</p>
+				<button id="use-location" type="button" aria-describedby="weather-data-use">Use my location</button>
+				<p id="weather-status" role="status"></p>
 				<ul class="cities">
 					<li class="city">New York</li>
 					<li class="city">San Francisco</li>
@@ -52,7 +55,7 @@
 					<li class="city">Paris</li>
 					<li class="city">Tokyo</li>
 				</ul>
-				<ul class="details">
+				<ul class="details" hidden>
 					<h4>Weather Details</h4>
 					<li>
 						<span>Cloudy</span>
