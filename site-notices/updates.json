@@ -14,6 +14,126 @@
         "title": "新增站点通知和功能更新记录",
         "summary": "打开「通知与更新」即可查看站点公告和功能变更。重要通知会显示在页面顶部。"
       }
+    },
+    {
+      "id": "2026-11-19-weather-location-consent",
+      "date": "2026-11-19",
+      "category": "feature",
+      "notify": false,
+      "zh": {
+        "title": "天气查询可主动选择定位",
+        "summary": "可直接搜索城市，或点击「使用我的位置」后再授权。页面会说明查询时会发送哪些信息。"
+      },
+      "en": {
+        "title": "Explicit location choice for weather",
+        "summary": "Search by city or choose Use my location to request permission. The page explains what each option sends for the forecast."
+      },
+      "sourceCommits": [
+        "fd0c016b2058d61eeda55dd7bc75e4251000c890"
+      ]
+    },
+    {
+      "id": "2023-02-01-calculator-shortcut",
+      "date": "2023-02-01",
+      "category": "feature",
+      "notify": false,
+      "zh": {
+        "title": "工具导航加入计算器",
+        "summary": "在倒计时、天气和待办的导航中新增计算器入口。"
+      },
+      "en": {
+        "title": "Calculator added to app navigation",
+        "summary": "Added a calculator link alongside the countdown, weather and to-do tools."
+      },
+      "sourceCommits": [
+        "f3d683488c6ccd59bf5d53932e0fcb222ee237c0"
+      ]
+    },
+    {
+      "id": "2023-01-25-saved-tasks",
+      "date": "2023-01-25",
+      "category": "feature",
+      "notify": false,
+      "zh": {
+        "title": "待办支持本地保存",
+        "summary": "进行中和已完成的任务保存在当前浏览器，刷新页面后还能继续使用。"
+      },
+      "en": {
+        "title": "To-do lists persist on this device",
+        "summary": "In-progress and completed tasks are saved in the browser and restored after a reload."
+      },
+      "sourceCommits": [
+        "b38efc4a9864e774439543cbf31112b8fef065d2"
+      ]
+    },
+    {
+      "id": "2023-01-19-todo-launch",
+      "date": "2023-01-19",
+      "category": "feature",
+      "notify": false,
+      "zh": {
+        "title": "待办工具上线",
+        "summary": "可以新增任务、标为完成，以及从列表删除任务。"
+      },
+      "en": {
+        "title": "To-do app launched",
+        "summary": "The app lets you add tasks, mark them complete and remove items."
+      },
+      "sourceCommits": [
+        "d45f196bd3199ccb98453a132e45bd0bf8aad7b0",
+        "f43567af7553cbc75426249b0f19383090811e97"
+      ]
+    },
+    {
+      "id": "2023-01-17-weather-backgrounds",
+      "date": "2023-01-17",
+      "category": "feature",
+      "notify": false,
+      "zh": {
+        "title": "天气背景随状况变化",
+        "summary": "天气页根据当前天气状况切换背景。"
+      },
+      "en": {
+        "title": "Weather-responsive backgrounds",
+        "summary": "The weather page changes its background to match current conditions."
+      },
+      "sourceCommits": [
+        "7dab38c7af77cde82581e862b785dd15b26e132e"
+      ]
+    },
+    {
+      "id": "2023-01-16-weather-launch",
+      "date": "2023-01-16",
+      "category": "feature",
+      "notify": false,
+      "zh": {
+        "title": "天气工具上线",
+        "summary": "可按地点查天气、查看当前气温，并切换温度单位。"
+      },
+      "en": {
+        "title": "Weather app launched",
+        "summary": "Added location search, current conditions and a temperature unit toggle."
+      },
+      "sourceCommits": [
+        "66c64b2068b3d5851f8482308fb681d08cce41fc"
+      ]
+    },
+    {
+      "id": "2023-01-15-countdown-launch",
+      "date": "2023-01-15",
+      "category": "feature",
+      "notify": false,
+      "zh": {
+        "title": "新年倒计时上线",
+        "summary": "首页加入实时倒计时，显示距离新年的剩余时间。"
+      },
+      "en": {
+        "title": "New Year countdown launched",
+        "summary": "Added a live timer showing the time remaining until the New Year."
+      },
+      "sourceCommits": [
+        "41893326b9a1400cdbcbed84fa25066ac321820e"
+      ]
     }
   ]
 }
